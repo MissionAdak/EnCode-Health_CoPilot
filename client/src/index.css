@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius: 0.75rem;
+}
+
+:root {
+  /* Vibrant Food Theme Palette */
+  /* Background: Bright Teal from the shared image */
+  --background: 180 100% 30%; 
+  /* Foreground: White for high contrast */
+  --foreground: 0 0% 100%;
+
+  /* Card: Semi-transparent White/Stone */
+  --card: 40 20% 98%;
+  --card-foreground: 180 40% 15%;
+
+  /* Popover: White */
+  --popover: 0 0% 100%;
+  --popover-foreground: 180 40% 15%;
+
+  /* Primary: Vibrant Teal/Aqua */
+  --primary: 180 70% 40%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Soft Mint */
+  --secondary: 160 50% 95%;
+  --secondary-foreground: 180 50% 20%;
+
+  /* Muted: Soft Grey-Teal */
+  --muted: 180 10% 94%;
+  --muted-foreground: 180 20% 40%;
+
+  /* Accent: Warm Orange/Yellow from the image assets */
+  --accent: 30 100% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive: Bright Red */
+  --destructive: 0 80% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Borders: Soft Teal tint */
+  --border: 180 30% 90%;
+  --input: 180 30% 90%;
+  --ring: 180 70% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-accent/30;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
